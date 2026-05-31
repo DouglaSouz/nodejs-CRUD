@@ -1,41 +1,23 @@
-// Importa módulos
 const fs = require("fs");
 const path = require("path");
 
-// Caminho do arquivo JSON
 const caminho = path.join(__dirname, "../data/categorias.json");
 
-/* =====================================================
-   LER DADOS
-===================================================== */
 function lerDados() {
     const dados = fs.readFileSync(caminho);
     return JSON.parse(dados);
 }
 
-/* =====================================================
-   LISTAR
-===================================================== */
 function listar() {
     return lerDados();
 }
 
-/* =====================================================
-   SALVAR DADOS NO JSON
-===================================================== */
 function salvarDados(dados) {
-    fs.writeFileSync(
-        caminho,
-        JSON.stringify(dados, null, 2)
-    );
+    fs.writeFileSync(caminho, JSON.stringify(dados, null, 2));
 }
 
-/* =====================================================
-   CADASTRAR NOVA CATEGORIA (SEM EDIÇÃO)
-===================================================== */
 function salvar(categoria) {
     let categorias = lerDados();
-    // Cria nova categoria com ID automático
     const novo = {
         id: categorias.length > 0
             ? categorias[categorias.length - 1].id + 1
@@ -64,9 +46,6 @@ function excluir(id) {
     salvarDados(novaLista);
 }
 
-/* =====================================================
-   EXPORTAÇÃO
-===================================================== */
 module.exports = {
     listar,
     salvar,
